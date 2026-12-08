@@ -1,0 +1,30 @@
+# VERITAX AI — Current Checkpoint
+
+- **Checkpoint ID:** `CP-20261208-01`
+- **Date & Time:** 2026-12-08T14:10:00+05:30
+- **Current Development Phase:** Phase 0 — Discovery & Approval
+- **Last Completed Task:** Created all 10 Phase 0 specification documents in `docs/`, initialized Git (`main`), created `.gitignore`, and initialized all 7 persistent tracking files.
+- **Current Task Being Implemented:** Awaiting user/founder approval of the Phase 0 planning package before beginning Phase 1 (Foundation).
+- **Exact Files Created or Modified:**
+  - `.gitignore`
+  - `docs/PRD.md`
+  - `docs/ARCHITECTURE.md`
+  - `docs/DEVELOPMENT_ROADMAP.md`
+  - `docs/DATABASE_SCHEMA.md`
+  - `docs/API_DOCUMENTATION.md`
+  - `docs/AI_ARCHITECTURE.md`
+  - `docs/COURTROOM_SIMULATOR_SPEC.md`
+  - `docs/SECURITY_DESIGN.md`
+  - `docs/UI_UX_SPEC.md`
+  - `docs/TESTING_PLAN.md`
+  - `PROJECT_STATUS.md`, `CURRENT_CHECKPOINT.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `NEXT_SESSION_PROMPT.md`, `DECISIONS.md`, `BLOCKERS.md`
+- **Features Completed:** Phase 0 Planning Package (10/10 documents).
+- **Features Partially Implemented:** None.
+- **Features Not Started:** All implementation phases (Phase 1–6).
+- **Current Database & API State:** Not provisioned yet (scheduled for Phase 1).
+- **Latest Test Results:** N/A (no application code yet; Phase 0 documentation only).
+- **Outstanding Errors / Known Bugs:** None.
+- **Blockers:** Pending user/founder approval of Phase 0 planning package (plus environment/API key decisions noted in `BLOCKERS.md`).
+- **Exact Next Task:** Upon approval, start Phase 1 — Monorepo scaffolding (`apps/web`, `apps/api`, `apps/ai`, `packages/shared-contracts`, `infra/docker`), `.env.example`, CI pipeline, and service health checks.
+- **Exact Resume Location:** Root workspace `d:/projects/ai lawyer assistant` → Phase 1 scaffolding.
+- **Commands Required to Restart Services:** N/A (Phase 1 will introduce `docker compose up`).
