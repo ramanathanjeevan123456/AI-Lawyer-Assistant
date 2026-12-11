@@ -35,7 +35,8 @@ services:
       context: ../../apps/ai
       dockerfile: ../../infra/docker/ai.Dockerfile
     env_file:
-      - ../../.env
+      - path: ../../.env
+        required: false
     ports:
       - "8000:8000"
     depends_on:
@@ -46,7 +47,8 @@ services:
       context: ../..
       dockerfile: infra/docker/api.Dockerfile
     env_file:
-      - ../../.env
+      - path: ../../.env
+        required: false
     environment:
       MONGODB_URI: mongodb://mongodb:27017/veritax_ai
       REDIS_URL: redis://redis:6379

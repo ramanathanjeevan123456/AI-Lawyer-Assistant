@@ -23,6 +23,7 @@ const registerSchema = z.object({
   fullName: z.string().min(2).max(120),
   roleKey: z.enum(['citizen', 'lawyer', 'police']).default('citizen'),
   preferredLanguage: z.enum(['en', 'ta', 'hi']).default('en'),
+  consentAccepted: z.boolean().optional(),
 });
 
 const loginSchema = z.object({
@@ -83,6 +84,7 @@ authRouter.post('/register', async (req: Request, res: Response, next: NextFunct
       roleKey: input.roleKey,
       status,
       preferredLanguage: input.preferredLanguage,
+      consentAcceptedAt: input.consentAccepted === false ? undefined : new Date(),
     });
 
     await AuditLogModel.create({

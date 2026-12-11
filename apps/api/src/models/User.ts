@@ -10,6 +10,7 @@ export interface IUser extends Document {
   status: 'active' | 'suspended' | 'pending_verification';
   preferredLanguage: SupportedLanguage;
   mfaEnabled: boolean;
+  consentAcceptedAt?: Date;
   lastLoginAt?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -38,6 +39,7 @@ const userSchema = new Schema<IUser>(
       default: 'en',
     },
     mfaEnabled: { type: Boolean, default: false },
+    consentAcceptedAt: { type: Date },
     lastLoginAt: { type: Date },
   },
   { timestamps: true }

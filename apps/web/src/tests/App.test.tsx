@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from '../App';
 
 describe('VERITAX AI Web Foundation', () => {
@@ -30,6 +30,21 @@ describe('VERITAX AI Web Foundation', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Gateway: OK')).toBeInTheDocument();
+    });
+  });
+
+  it('toggles to registration mode and renders role selector', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Network offline'));
+
+    render(<App />);
+    fireEvent.click(screen.getByText('Need an account? Register'));
+
+    expect(screen.getByText('Create VERITAX AI Account')).toBeInTheDocument();
+    expect(screen.getByLabelText('Full Name')).toBeInTheDocument();
+    expect(screen.getByLabelText('Role')).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.getByText('Backend Gateway Unreachable')).toBeInTheDocument();
     });
   });
 });

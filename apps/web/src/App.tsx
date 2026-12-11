@@ -4,6 +4,8 @@ import { apiRequest, ApiClientError } from './services/apiClient';
 import { Alert } from './components/ui/Alert';
 import { Badge, Card } from './components/ui/Card';
 import { Button } from './components/ui/Button';
+import { Input } from './components/ui/Input';
+import { Select } from './components/ui/Select';
 
 export function App() {
   const [health, setHealth] = useState<ServiceHealthDto | null>(null);
@@ -99,51 +101,40 @@ export function App() {
               {authError && <Alert tone="error">{authError}</Alert>}
               {mode === 'register' && (
                 <>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700">Full Name</label>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700">Role</label>
-                    <select
-                      value={roleKey}
-                      onChange={(e) => setRoleKey(e.target.value as 'citizen' | 'lawyer' | 'police')}
-                      className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                    >
-                      <option value="citizen">Citizen</option>
-                      <option value="lawyer">Lawyer / Advocate</option>
-                      <option value="police">Police (Authorized)</option>
-                    </select>
-                  </div>
+                  <Input
+                    label="Full Name"
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                  />
+                  <Select
+                    label="Role"
+                    value={roleKey}
+                    onChange={(e) => setRoleKey(e.target.value as 'citizen' | 'lawyer' | 'police')}
+                    options={[
+                      { value: 'citizen', label: 'Citizen' },
+                      { value: 'lawyer', label: 'Lawyer / Advocate' },
+                      { value: 'police', label: 'Police (Authorized)' },
+                    ]}
+                  />
                 </>
               )}
-              <div>
-                <label className="block text-sm font-medium text-slate-700">Email</label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700">Password</label>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
+              <Input
+                label="Email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <Input
+                label="Password"
+                type="password"
+                required
+                minLength={8}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
               <div className="flex items-center gap-3">
                 <Button type="submit" loading={submitting}>
                   {mode === 'login' ? 'Sign In' : 'Register'}

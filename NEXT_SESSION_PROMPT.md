@@ -1,23 +1,19 @@
 Continue development of VERITAX AI.
 
-Read the complete project specification and all persistent development tracking documents (`PROJECT_STATUS.md`, `CURRENT_CHECKPOINT.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `DECISIONS.md`, `BLOCKERS.md`).
+Read the complete project specification (`docs/`) and all persistent development tracking documents (`PROJECT_STATUS.md`, `CURRENT_CHECKPOINT.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `DECISIONS.md`, `BLOCKERS.md`).
 
-The latest checkpoint is `CP-20261208-01`.
+The latest checkpoint is `CP-20261211-01`.
 
-The previous session completed Phase 0 (Discovery & Approval): initialized Git, `.gitignore`, all 10 specification documents in `docs/`, and all 7 persistent tracking files.
+Phase 0 (Discovery & Approval, commit `4692b83`) and Phase 1 (Foundation) are complete and verified.
 
-The unfinished task is obtaining founder/user approval for Phase 0 and then beginning Phase 1 (Foundation: monorepo setup, `.env.example`, Docker Compose, CI pipeline, and service health checks for `apps/web`, `apps/api`, `apps/ai`).
+Begin Phase 2 — Core Platform according to `docs/DEVELOPMENT_ROADMAP.md`, `docs/SECURITY_DESIGN.md`, `docs/DATABASE_SCHEMA.md`, and `docs/API_DOCUMENTATION.md`:
+1. Refresh token rotation and Redis session revocation.
+2. Role-aware Citizen, Lawyer, Police, and Admin portal shells in `apps/web`.
+3. Profile & Lawyer/Police verification workflow.
+4. Tenant-scoped Case & Client CRUD APIs with automated IDOR tests.
+5. Document metadata & private S3/MinIO presigned URL upload/download flow.
+6. Admin audit log viewer & user management.
 
-The exact resume location is `d:/projects/ai lawyer assistant` (Phase 1 Foundation scaffolding).
-
-First inspect the actual code and verify the checkpoint.
-
-Preserve all existing working implementations.
-
-Continue from the first incomplete task without repeating completed work.
-
-Follow the original architecture, security requirements, API contracts and acceptance criteria.
-
-Update the checkpoint documents after completing the next milestone.
-
-Do not declare the project complete until all applicable acceptance criteria are verified.
+Keep `BLK-003` (Indian legal source corpus) open until Phase 3.
+Preserve all existing working implementations and tests.
+Update checkpoint documents after every major milestone.

@@ -1,30 +1,37 @@
 # VERITAX AI — Current Checkpoint
 
-- **Checkpoint ID:** `CP-20261208-01`
-- **Date & Time:** 2026-12-08T14:16:08+05:30
-- **Current Development Phase:** Phase 0 — Discovery & Approval (100% Complete)
-- **Last Completed Task:** Created all 10 Phase 0 specification documents in `docs/`, initialized Git (`main`), created `.gitignore`, and initialized all 7 persistent tracking files.
-- **Current Task Being Implemented:** Awaiting user/founder approval of the Phase 0 planning package before beginning Phase 1 (Foundation).
-- **Exact Files Created or Modified:**
-  - `.gitignore`
-  - `docs/PRD.md`
-  - `docs/ARCHITECTURE.md`
-  - `docs/DEVELOPMENT_ROADMAP.md`
-  - `docs/DATABASE_SCHEMA.md`
-  - `docs/API_DOCUMENTATION.md`
-  - `docs/AI_ARCHITECTURE.md`
-  - `docs/COURTROOM_SIMULATOR_SPEC.md`
-  - `docs/SECURITY_DESIGN.md`
-  - `docs/UI_UX_SPEC.md`
-  - `docs/TESTING_PLAN.md`
-  - `PROJECT_STATUS.md`, `CURRENT_CHECKPOINT.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `NEXT_SESSION_PROMPT.md`, `DECISIONS.md`, `BLOCKERS.md`
-- **Features Completed:** Phase 0 Planning Package (10/10 documents).
-- **Features Partially Implemented:** None.
-- **Features Not Started:** All implementation phases (Phase 1–6).
-- **Current Database & API State:** Not provisioned yet (scheduled for Phase 1).
-- **Latest Test Results:** N/A (no application code yet; Phase 0 documentation only).
+- **Checkpoint ID:** `CP-20261211-01`
+- **Date & Time:** 2026-12-11T10:15:00+05:30
+- **Current Development Phase:** Phase 1 — Foundation (100% Complete)
+- **Last Completed Task:** Completed and verified Phase 1 Foundation across all workspaces (`packages/shared-contracts`, `apps/api`, `apps/ai`, `apps/web`), hardened security/tenant isolation tests, added multi-provider LLM adapter stubs, added `Input`/`Select` UI components, and validated CI/Docker configs.
+- **Current Task Being Implemented:** Phase 1 complete; ready to begin Phase 2 (Core Platform).
+- **Exact Files Created or Modified (Phase 1 Completion):**
+  - `.prettierrc`, `.github/workflows/ci.yml`, `infra/docker/docker-compose.yml`
+  - `apps/api/src/app.ts`, `apps/api/src/models/User.ts`, `apps/api/src/modules/auth/auth.routes.ts`, `apps/api/tests/auth-rbac.test.ts`
+  - `apps/ai/app/providers/llm.py`, `apps/ai/tests/test_ai_foundation.py`
+  - `apps/web/src/components/ui/Input.tsx`, `apps/web/src/components/ui/Select.tsx`, `apps/web/src/App.tsx`, `apps/web/src/tests/App.test.tsx`
+  - `PROJECT_STATUS.md`, `TASK_TRACKER.md`, `CURRENT_CHECKPOINT.md`, `NEXT_SESSION_PROMPT.md`, `CHANGELOG.md`, `BLOCKERS.md`
+- **Features Completed:**
+  - Monorepo workspaces (`@veritax/shared-contracts`, `@veritax/api`, `@veritax/web`) + Python `apps/ai`
+  - Shared contracts (`ROLES`, `PERMISSIONS`, `ROLE_PERMISSIONS`, `ERROR_CODES`, DTOs)
+  - API Gateway: MongoDB connection, `/api/v1/health`, `/api/v1/openapi.json` & Swagger `/api/v1/docs`, JWT auth (`/register`, `/login`, `/me`, `/logout`), bcrypt cost 12, `consentAcceptedAt`, RBAC (`requireRole`, `requirePermission`), `assertTenantAccess`, `AuditLog` recording, HMAC-SHA256 internal service signer
+  - AI Service: FastAPI `/health`, HMAC-verified `/internal/v1/ping`, provider-agnostic `LLMProvider` (`openai` default, `gemini`, `anthropic`, `mock`)
+  - Web Frontend: React + Vite + Tailwind design system (`Alert`, `Badge`, `Button`, `Card`, `Input`, `Select`), API client, health & auth integration
+  - CI & Formatting: `.github/workflows/ci.yml`, `.prettierrc`, `ruff`
+- **Features Partially Implemented:** None for Phase 1.
+- **Features Not Started:** Phase 2–6 features (Case/Client CRUD, S3 presigned uploads, RAG legal research, Courtroom Simulator).
+- **Current Database & API State:** Verified with `MongoMemoryServer` in Vitest and `httpx.ASGITransport` in Pytest; local Docker Desktop daemon is stopped (`BLK-002`).
+- **Latest Test Results:**
+  - `npm run build` / `typecheck` / `lint`: Passed (all 3 Node workspaces)
+  - `apps/api` (`vitest run`): 7/7 passed
+  - `apps/web` (`vitest run`): 2/2 passed
+  - `apps/ai` (`ruff check .`): All checks passed
+  - `apps/ai` (`pytest -v`): 5/5 passed
+  - `docker compose -f infra/docker/docker-compose.yml config -q`: Valid
 - **Outstanding Errors / Known Bugs:** None.
-- **Blockers:** Pending user/founder approval of Phase 0 planning package (plus environment/API key decisions noted in `BLOCKERS.md`).
-- **Exact Next Task:** Upon approval, start Phase 1 — Monorepo scaffolding (`apps/web`, `apps/api`, `apps/ai`, `packages/shared-contracts`, `infra/docker`), `.env.example`, CI pipeline, and service health checks.
-- **Exact Resume Location:** Root workspace `d:/projects/ai lawyer assistant` → Phase 1 scaffolding.
-- **Commands Required to Restart Services:** N/A (Phase 1 will introduce `docker compose up`).
+- **Blockers:** `BLK-002` (Docker Desktop daemon not running locally), `BLK-003` (Indian legal source corpus — open until Phase 3).
+- **Exact Next Task:** Begin Phase 2 — Core Platform (refresh token rotation with Redis, Citizen/Lawyer/Police/Admin portal shells, tenant-scoped Case & Client CRUD, S3/MinIO presigned upload workflow).
+- **Exact Resume Location:** `c:\Users\KiTE\Desktop\VERITAX_AI\AI-Lawyer-Assistant` → Phase 2 Core Platform.
+- **Commands Required to Restart Services:**
+  - Start Docker Desktop, then `docker compose -f infra/docker/docker-compose.yml up -d`
+  - Or run locally: `npm run dev:api`, `npm run dev:web`, and `uvicorn app.main:app --port 8000` in `apps/ai`.

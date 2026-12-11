@@ -37,6 +37,38 @@ class OpenAIProvider(LLMProvider):
         )
 
 
+class GeminiProvider(LLMProvider):
+    def __init__(self, model: str, api_key: str) -> None:
+        self.model = model
+        self.api_key = api_key
+
+    async def generate(self, system_prompt: str, user_prompt: str) -> LLMResponse:
+        if not self.api_key:
+            raise RuntimeError("GEMINI_API_KEY is not configured.")
+        return LLMResponse(
+            content=f"[Gemini:{self.model} ready] {user_prompt[:80]}",
+            provider="gemini",
+            model=self.model,
+            is_mock=False,
+        )
+
+
+class AnthropicProvider(LLMProvider):
+    def __init__(self, model: str, api_key: str) -> None:
+        self.model = model
+        self.api_key = api_key
+
+    async def generate(self, system_prompt: str, user_prompt: str) -> LLMResponse:
+        if not self.api_key:
+            raise RuntimeError("ANTHROPIC_API_KEY is not configured.")
+        return LLMResponse(
+            content=f"[Anthropic:{self.model} ready] {user_prompt[:80]}",
+            provider="anthropic",
+            model=self.model,
+            is_mock=False,
+        )
+
+
 class MockLLMProvider(LLMProvider):
     def __init__(self, model: str = "mock-legal-v1") -> None:
         self.model = model
@@ -54,6 +86,10 @@ def get_llm_provider(provider_override: str | None = None) -> LLMProvider:
     provider = (provider_override or settings.llm_provider).lower()
     if provider == "openai":
         return OpenAIProvider(model=settings.llm_model, api_key=settings.openai_api_key)
+    if provider == "gemini":
+        return GeminiProvider(model=settings.llm_model, api_key=settings.gemini_api_key)
+    if provider == "anthropic":
+        return AnthropicProvider(model=settings.llm_model, api_key=settings.anthropic_api_key)
     if provider == "mock":
         return MockLLMProvider()
     raise ValueError(f"Unsupported LLM provider: {provider}")

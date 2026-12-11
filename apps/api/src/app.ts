@@ -27,12 +27,12 @@ export function createApp() {
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/admin', adminRouter);
 
-  app.use((_req, res) => {
+  app.use((req, res) => {
     res.status(404).json({
       error: {
         code: 'RESOURCE_NOT_FOUND',
         message: 'Endpoint not found.',
-        requestId: 'none',
+        requestId: req.requestId || 'none',
         details: [],
       },
     });
